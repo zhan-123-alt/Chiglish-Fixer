@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chinglish Fixer · 中式英语诊疗室</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== 顶部导航 ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="36" height="36" rx="10" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M14 15 L20 29 L26 15" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="16.5" y1="24" x2="23.5" y2="24" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="33" cy="32" r="6" fill="var(--header-bg, #0f766e)" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M30.5 32 L32.3 33.8 L35.5 30.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Chinglish Fixer <span>中式英语诊疗室</span></h1>
+          <p>揪出汉语思维负迁移，讲清每一处为什么中式</p>
+        </div>
+      </div>
+      <div class="header-badge">✦ 不止改错 · 更懂为什么</div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ===== 输入区 ===== -->
+    <section class="input-panel">
+      <div class="panel-head">
+        <div>
+          <h2>输入待检测的英文</h2>
+          <p>粘贴你的写作、作文或机器翻译结果，扫描其中的中国式英语表达</p>
+        </div>
+        <button class="example-btn" id="exampleBtn">载入示例 →</button>
+      </div>
+      <div class="textarea-wrap">
+        <textarea id="inputText" placeholder="例如：I very like learn knowledge. There have many people...&#10;&#10;试试点击右上角「载入示例」体验完整检测流程。" spellcheck="false"></textarea>
+        <div class="textarea-foot">
+          <span class="char-count" id="charCount">0 字符</span>
+          <span class="shortcut-hint">Ctrl / ⌘ + Enter 快速检测</span>
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="primary-btn" id="analyzeBtn">开始诊疗 <span>→</span></button>
+        <button class="ghost-btn" id="clearBtn">清空</button>
+      </div>
+    </section>
+
+    <!-- ===== 结果区（初始隐藏） ===== -->
+    <section class="result-section" id="resultSection" hidden>
+      <!-- 评分与统计 -->
+      <div class="overview-grid">
+        <div class="score-card">
+          <div class="score-ring" id="scoreRing">
+            <svg viewBox="0 0 120 120">
+              <circle class="score-track" cx="60" cy="60" r="52"/>
+              <circle class="score-progress" id="scoreProgress" cx="60" cy="60" r="52"/>
+            </svg>
+            <div class="score-center">
+              <span class="score-value" id="scoreValue">0</span>
+              <span class="score-unit">地道度</span>
+            </div>
+          </div>
+          <div class="score-text">
+            <div class="score-title">表达地道度</div>
+            <div class="score-label" id="scoreLabel">—</div>
+          </div>
+        </div>
+        <div class="stats-card">
+          <div class="stats-title">问题分布</div>
+          <div class="stat-grid" id="statGrid"></div>
+        </div>
+      </div>
+
+      <!-- 高亮原文 -->
+      <div class="block">
+        <div class="block-head">
+          <h3><span class="block-icon">◉</span> 问题定位</h3>
+          <span class="block-hint">彩色标记为检出的中式表达</span>
+        </div>
+        <div class="highlight-box" id="highlightBox"></div>
+        <div class="legend">
+          <span><i class="dot dot-high"></i>严重</span>
+          <span><i class="dot dot-medium"></i>中等</span>
+          <span><i class="dot dot-low"></i>轻微</span>
+        </div>
+      </div>
+
+      <!-- 详细诊断 -->
+      <div class="block">
+        <div class="block-head">
+          <h3><span class="block-icon">✦</span> 详细诊断</h3>
+          <div class="filter-wrap">
+            <label for="typeFilter">筛选：</label>
+            <select id="typeFilter">
+              <option value="all">全部类型</option>
+            </select>
+          </div>
+        </div>
+        <div class="problem-list" id="problemList"></div>
+      </div>
+
+      <!-- 改写全文 -->
+      <div class="block">
+        <div class="block-head">
+          <h3><span class="block-icon">✓</span> 改写后参考</h3>
+          <button class="copy-btn" id="copyPolishedBtn">复制结果</button>
+        </div>
+        <div class="polished-box" id="polishedBox"></div>
+        <p class="polished-note">说明：改写结果用 [ ] 标出建议替换的表达，请结合具体语境酌情选用。</p>
+      </div>
+    </section>
+
+    <!-- ===== 关于区 ===== -->
+    <section class="about-section">
+      <div class="about-grid">
+        <div class="about-item">
+          <div class="about-icon about-icon-1">译</div>
+          <div>
+            <h4>直译硬伤</h4>
+            <p>汉语意象逐字搬，英语里根本没这种说法</p>
+          </div>
+        </div>
+        <div class="about-item">
+          <div class="about-icon about-icon-2">法</div>
+          <div>
+            <h4>语法负迁移</h4>
+            <p>把汉语语法套进英语，造成结构性错误</p>
+          </div>
+        </div>
+        <div class="about-item">
+          <div class="about-icon about-icon-3">搭</div>
+          <div>
+            <h4>词语搭配</h4>
+            <p>词都对，但组合起来不符合英语习惯</p>
+          </div>
+        </div>
+        <div class="about-item">
+          <div class="about-icon about-icon-4">赘</div>
+          <div>
+            <h4>冗余累赘</h4>
+            <p>重复表达与汉式套话，削弱表达力度</p>
+          </div>
+        </div>
+        <div class="about-item">
+          <div class="about-icon about-icon-5">用</div>
+          <div>
+            <h4>语用失误</h4>
+            <p>语法正确，但交际场合显得不得体</p>
+          </div>
+        </div>
+        <div class="about-item about-item-feature">
+          <div class="about-icon about-icon-star">✦</div>
+          <div>
+            <h4>核心差异</h4>
+            <p>每条都带原因解析与记忆技巧，改一处、懂一类</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 页脚 ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Chinglish Fixer 中式英语诊疗室</strong> · 让每一个表达都经得起推敲</p>
+      <p class="footer-sub">基于汉语思维负迁移研究的本地规则引擎 · 40+ 高频中式表达规则 · 零外部依赖</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="rules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
